@@ -4,3 +4,4 @@
 | Largest Triangle Area | Easy | [Largest Triangle Area](Easy/Largest_Triangle_Area.py) |
 | Largest Perimeter Triangle | Easy | [Largest Perimeter Triangle](Easy/Largest_Perimeter_Triangle.cpp) |
 | Minimum Score Triangulation of Polygon | Medium | [Minimum Score Triangulation of Polygon](Medium/Minimum_Score_Triangulation_of_Polygon.cpp) |
+| Find Triangular Sum of an Array | Medium | [Find Triangular Sum of an Array](Medium/Find_Triangular_Sum_of_an_Array.cpp) |

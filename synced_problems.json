@@ -33,5 +33,12 @@
         "difficulty": "Medium",
         "lang": "cpp",
         "timestamp": "1759150037"
+    },
+    {
+        "id": "1787278027",
+        "title": "Find Triangular Sum of an Array",
+        "difficulty": "Medium",
+        "lang": "cpp",
+        "timestamp": "1759239874"
     }
 ]

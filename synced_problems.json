@@ -26,5 +26,12 @@
         "difficulty": "Easy",
         "lang": "cpp",
         "timestamp": "1759081978"
+    },
+    {
+        "id": "1786241401",
+        "title": "Minimum Score Triangulation of Polygon",
+        "difficulty": "Medium",
+        "lang": "cpp",
+        "timestamp": "1759150037"
     }
 ]

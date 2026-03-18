@@ -82,5 +82,12 @@
         "difficulty": "Medium",
         "lang": "cpp",
         "timestamp": "1759821985"
+    },
+    {
+        "id": "1795611108",
+        "title": "Successful Pairs of Spells and Potions",
+        "difficulty": "Medium",
+        "lang": "cpp",
+        "timestamp": "1759945597"
     }
 ]

@@ -12,5 +12,12 @@
         "difficulty": "Medium",
         "lang": "cpp",
         "timestamp": "1758895707"
+    },
+    {
+        "id": "1783909833",
+        "title": "Largest Triangle Area",
+        "difficulty": "Easy",
+        "lang": "python",
+        "timestamp": "1758953466"
     }
 ]

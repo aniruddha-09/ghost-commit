@@ -5,3 +5,4 @@
 | Largest Perimeter Triangle | Easy | [Largest Perimeter Triangle](Easy/Largest_Perimeter_Triangle.cpp) |
 | Minimum Score Triangulation of Polygon | Medium | [Minimum Score Triangulation of Polygon](Medium/Minimum_Score_Triangulation_of_Polygon.cpp) |
 | Find Triangular Sum of an Array | Medium | [Find Triangular Sum of an Array](Medium/Find_Triangular_Sum_of_an_Array.cpp) |
+| Water Bottles II | Medium | [Water Bottles II](Medium/Water_Bottles_II.cpp) |

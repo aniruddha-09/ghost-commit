@@ -5,14 +5,24 @@ import time
 import subprocess
 
 # Config
+import getpass
+
 LEETCODE_SESSION = os.environ.get('LEETCODE_SESSION')
 CSRF_TOKEN = os.environ.get('CSRF_TOKEN')
 USERNAME = os.environ.get('LEETCODE_USERNAME')
 SYNC_FILE = 'synced_problems.json'
 README_FILE = 'README.md'
 
+if not LEETCODE_SESSION:
+    LEETCODE_SESSION = getpass.getpass("Enter your LEETCODE_SESSION cookie (typing will be hidden): ")
+if not CSRF_TOKEN:
+    CSRF_TOKEN = getpass.getpass("Enter your CSRF_TOKEN cookie (typing will be hidden): ")
+if not USERNAME:
+    USERNAME = input("Enter your LeetCode Username: ")
+
 if not all([LEETCODE_SESSION, CSRF_TOKEN, USERNAME]):
-    print("Error: LEETCODE_SESSION, CSRF_TOKEN, or LEETCODE_USERNAME missing from environment.")
+    print("Error: LEETCODE_SESSION, CSRF_TOKEN, or LEETCODE_USERNAME missing.")
+    input("Press Enter to exit...")
     exit(1)
 
 API_URL = "https://leetcode.com/graphql"
@@ -140,15 +150,23 @@ def main():
     synced_problems = load_synced_problems()
     synced_ids = set(str(p['id']) for p in synced_problems)
     
+    # Filter only problems we haven't synced yet
+    unsynced = [sub for sub in submissions if str(sub['id']) not in synced_ids]
+    
+    if not unsynced:
+        print("No new problems to sync today.")
+        input("\nPress Enter to exit...")
+        return
+        
+    print(f"--> Found {len(unsynced)} new problem(s) to sync. (LeetCode returns up to your 20 most recent submissions)")
+    
     new_syncs = False
 
     # Process oldest first to maintain chronological order in commits
-    for sub in reversed(submissions):
+    for i, sub in enumerate(reversed(unsynced), 1):
         sub_id = str(sub['id'])
-        if sub_id in synced_ids:
-            continue
             
-        print(f"Processing new submission: {sub['title']} (ID: {sub_id})")
+        print(f"[{i}/{len(unsynced)}] Processing: {sub['title']} (ID: {sub_id})")
         time.sleep(2) # Respect rate limits
         
         details = get_submission_details(sub_id)
@@ -189,12 +207,12 @@ def main():
         commit_changes(title, file_path)
         
         new_syncs = True
-        print(f"Saved and committed {title} to {file_path}")
+        print(f"  -> Saved and committed '{title}' to {file_path}")
 
     if new_syncs:
-        print("Sync complete. New problems committed. Will be pushed by Action.")
-    else:
-        print("No new problems to sync today.")
+        print("\nSync complete. New problems committed. Will be pushed by Action.")
+        
+    input("\nPress Enter to exit...")
 
 if __name__ == "__main__":
     main()

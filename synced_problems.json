@@ -138,5 +138,12 @@
         "difficulty": "Medium",
         "lang": "java",
         "timestamp": "1793208495"
+    },
+    {
+        "id": "2184932625",
+        "title": "Palindromic Path Queries in a Tree",
+        "difficulty": "Hard",
+        "lang": "java",
+        "timestamp": "1793294906"
     }
 ]

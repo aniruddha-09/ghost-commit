@@ -21,9 +21,15 @@ git push
 
 The script asks for your LeetCode username and two cookies from a signed-in browser: `LEETCODE_SESSION` and `csrftoken`. You can also set them as the environment variables `LEETCODE_USERNAME`, `LEETCODE_SESSION` and `CSRF_TOKEN`. Treat both cookies like passwords and never commit them.
 
-## Status
+## Run it every night
 
-Run the script by hand for now. The nightly GitHub Actions job in `.github/workflows/sync.yml` is switched off and needs fixing.
+The GitHub Actions job in `.github/workflows/sync.yml` runs the script at about 11:59 PM IST and pushes anything new. To set it up:
+
+1. In **Settings > Secrets and variables > Actions**, add `LEETCODE_USERNAME`, `LEETCODE_SESSION` and `CSRF_TOKEN`.
+2. In the **Actions** tab, open **Sync Leetcode to GitHub** and enable it if it is switched off.
+3. Choose **Run workflow** to test it.
+
+LeetCode cookies expire. When that happens the run fails and says so, and you need to save fresh ones. GitHub also switches off scheduled jobs in public repositories after 60 days without activity.
 
 ## Solved problems
 

@@ -2,7 +2,7 @@ name: Sync Leetcode to GitHub
 
 on:
   schedule:
-    - cron: '0 18 * * *' # 11:59 PM IST roughly (or exactly as requested 0 18 * * * UTC)
+    - cron: '29 18 * * *' # 11:59 PM IST (18:29 UTC). GitHub can start it late.
   workflow_dispatch: # Allows manual trigger
 
 jobs:
@@ -14,12 +14,12 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
       with:
         fetch-depth: 0 # Need full history for proper commits/push
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v6
       with:
         python-version: '3.x'
 

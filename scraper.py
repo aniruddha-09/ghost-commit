@@ -3,9 +3,20 @@ import json
 import requests
 import time
 import subprocess
+import sys
+import getpass
+
+# GitHub Actions has no keyboard, so never wait for typing there.
+INTERACTIVE = sys.stdin.isatty() and not os.environ.get('CI')
+
+def finish(message, failed=False):
+    """Print a message and stop. A failure makes the GitHub Actions run fail too."""
+    print(message)
+    if INTERACTIVE:
+        input("\nPress Enter to exit...")
+    sys.exit(1 if failed else 0)
 
 # Config
-import getpass
 
 LEETCODE_SESSION = os.environ.get('LEETCODE_SESSION')
 CSRF_TOKEN = os.environ.get('CSRF_TOKEN')
@@ -13,17 +24,22 @@ USERNAME = os.environ.get('LEETCODE_USERNAME')
 SYNC_FILE = 'synced_problems.json'
 README_FILE = 'README.md'
 
-if not LEETCODE_SESSION:
-    LEETCODE_SESSION = getpass.getpass("Enter your LEETCODE_SESSION cookie (typing will be hidden): ")
-if not CSRF_TOKEN:
-    CSRF_TOKEN = getpass.getpass("Enter your CSRF_TOKEN cookie (typing will be hidden): ")
-if not USERNAME:
-    USERNAME = input("Enter your LeetCode Username: ")
+if INTERACTIVE:
+    if not LEETCODE_SESSION:
+        LEETCODE_SESSION = getpass.getpass("Enter your LEETCODE_SESSION cookie (typing will be hidden): ")
+    if not CSRF_TOKEN:
+        CSRF_TOKEN = getpass.getpass("Enter your CSRF_TOKEN cookie (typing will be hidden): ")
+    if not USERNAME:
+        USERNAME = input("Enter your LeetCode Username: ")
 
-if not all([LEETCODE_SESSION, CSRF_TOKEN, USERNAME]):
-    print("Error: LEETCODE_SESSION, CSRF_TOKEN, or LEETCODE_USERNAME missing.")
-    input("Press Enter to exit...")
-    exit(1)
+missing = [name for name, value in [
+    ('LEETCODE_SESSION', LEETCODE_SESSION),
+    ('CSRF_TOKEN', CSRF_TOKEN),
+    ('LEETCODE_USERNAME', USERNAME),
+] if not value]
+if missing:
+    finish(f"Error: missing {', '.join(missing)}. On GitHub, add them under "
+           "Settings > Secrets and variables > Actions.", failed=True)
 
 API_URL = "https://leetcode.com/graphql"
 
@@ -39,6 +55,20 @@ headers = {
     'User-Agent': 'Mozilla/5.0'
 }
 
+def ask_leetcode(payload):
+    """Send one GraphQL request. Returns its data, or stops if LeetCode cannot be reached."""
+    try:
+        response = requests.post(API_URL, json=payload, headers=headers, cookies=cookies, timeout=30)
+    except requests.exceptions.RequestException as error:
+        finish(f"Error: could not reach LeetCode ({type(error).__name__}).", failed=True)
+    if response.status_code != 200:
+        finish(f"Error: LeetCode refused the request (HTTP {response.status_code}). "
+               "The cookies may have expired, or LeetCode may be blocking this machine.", failed=True)
+    try:
+        return response.json().get('data') or {}
+    except ValueError:
+        finish("Error: LeetCode sent a reply that was not JSON.", failed=True)
+
 def get_recent_submissions():
     query = """
     query recentAcSubmissions($username: String!, $limit: Int!) {
@@ -53,12 +83,10 @@ def get_recent_submissions():
     variables = {"username": USERNAME, "limit": 20}
     payload = {"query": query, "variables": variables}
     
-    response = requests.post(API_URL, json=payload, headers=headers, cookies=cookies)
-    if response.status_code == 200:
-        return response.json().get('data', {}).get('recentAcSubmissionList', [])
-    else:
-        print(f"Failed to fetch recent submissions: {response.text}")
-        return []
+    submissions = ask_leetcode(payload).get('recentAcSubmissionList')
+    if submissions is None:
+        finish("Error: LeetCode returned no submission list. Check LEETCODE_USERNAME.", failed=True)
+    return submissions
 
 def get_submission_details(submission_id):
     query = """
@@ -79,12 +107,7 @@ def get_submission_details(submission_id):
     variables = {"submissionId": int(submission_id)}
     payload = {"query": query, "variables": variables}
     
-    response = requests.post(API_URL, json=payload, headers=headers, cookies=cookies)
-    if response.status_code == 200:
-        return response.json().get('data', {}).get('submissionDetails')
-    else:
-        print(f"Failed to fetch submission details for ID {submission_id}: {response.text}")
-        return None
+    return ask_leetcode(payload).get('submissionDetails')
 
 def load_synced_problems():
     if os.path.exists(SYNC_FILE):
@@ -144,8 +167,7 @@ def main():
     print(f"Fetching recent submissions for {USERNAME}...")
     submissions = get_recent_submissions()
     if not submissions:
-        print("No recent submissions found or API error.")
-        return
+        finish("No recent submissions found.")
 
     synced_problems = load_synced_problems()
     synced_ids = set(str(p['id']) for p in synced_problems)
@@ -154,13 +176,11 @@ def main():
     unsynced = [sub for sub in submissions if str(sub['id']) not in synced_ids]
     
     if not unsynced:
-        print("No new problems to sync today.")
-        input("\nPress Enter to exit...")
-        return
+        finish("No new problems to sync today.")
         
     print(f"--> Found {len(unsynced)} new problem(s) to sync. (LeetCode returns up to your 20 most recent submissions)")
     
-    new_syncs = False
+    synced_count = 0
 
     # Process oldest first to maintain chronological order in commits
     for i, sub in enumerate(reversed(unsynced), 1):
@@ -206,13 +226,14 @@ def main():
         
         commit_changes(title, file_path)
         
-        new_syncs = True
+        synced_count += 1
         print(f"  -> Saved and committed '{title}' to {file_path}")
 
-    if new_syncs:
-        print("\nSync complete. New problems committed. Will be pushed by Action.")
-        
-    input("\nPress Enter to exit...")
+    if synced_count == 0:
+        finish("Error: LeetCode would not show the code for any new submission. "
+               "LEETCODE_SESSION has probably expired, so copy a fresh one.", failed=True)
+
+    finish(f"\nSync complete: {synced_count} of {len(unsynced)} new problem(s) committed, ready to push.")
 
 if __name__ == "__main__":
     main()

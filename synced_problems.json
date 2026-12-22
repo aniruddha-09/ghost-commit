@@ -159,5 +159,12 @@
         "difficulty": "Easy",
         "lang": "java",
         "timestamp": "1793367583"
+    },
+    {
+        "id": "2185533210",
+        "title": "Remove All Adjacent Duplicates In String",
+        "difficulty": "Easy",
+        "lang": "java",
+        "timestamp": "1793368597"
     }
 ]

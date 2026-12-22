@@ -58,3 +58,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Palindromic Path Queries in a Tree | Hard | [Palindromic Path Queries in a Tree](Hard/Palindromic_Path_Queries_in_a_Tree.java) |
 | Shortest Path With At Most K Consecutive Identical Characters | Medium | [Shortest Path With At Most K Consecutive Identical Characters](Medium/Shortest_Path_With_At_Most_K_Consecutive_Identical_Characters.java) |
 | Valid Parentheses | Easy | [Valid Parentheses](Easy/Valid_Parentheses.java) |
+| Remove All Adjacent Duplicates In String | Easy | [Remove All Adjacent Duplicates In String](Easy/Remove_All_Adjacent_Duplicates_In_String.java) |

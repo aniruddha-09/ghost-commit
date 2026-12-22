@@ -67,3 +67,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Find the Distance Value Between Two Arrays | Easy | [Find the Distance Value Between Two Arrays](Easy/Find_the_Distance_Value_Between_Two_Arrays.java) |
 | Median of Two Sorted Arrays | Hard | [Median of Two Sorted Arrays](Hard/Median_of_Two_Sorted_Arrays.java) |
 | Count Zero Request Servers | Medium | [Count Zero Request Servers](Medium/Count_Zero_Request_Servers.java) |
+| Count Servers that Communicate | Medium | [Count Servers that Communicate](Medium/Count_Servers_that_Communicate.java) |

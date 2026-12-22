@@ -52,3 +52,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Number of Closed Islands | Medium | [Number of Closed Islands](Medium/Number_of_Closed_Islands.java) |
 | Valid Anagram | Easy | [Valid Anagram](Easy/Valid_Anagram.java) |
 | Valid Palindrome | Easy | [Valid Palindrome](Easy/Valid_Palindrome.java) |
+| Count Islands With Total Value Divisible by K | Medium | [Count Islands With Total Value Divisible by K](Medium/Count_Islands_With_Total_Value_Divisible_by_K.java) |

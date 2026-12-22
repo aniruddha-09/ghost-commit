@@ -117,5 +117,12 @@
         "difficulty": "Easy",
         "lang": "java",
         "timestamp": "1792922392"
+    },
+    {
+        "id": "2182476457",
+        "title": "Count Islands With Total Value Divisible by K",
+        "difficulty": "Medium",
+        "lang": "java",
+        "timestamp": "1793036697"
     }
 ]

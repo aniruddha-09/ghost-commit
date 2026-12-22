@@ -152,5 +152,12 @@
         "difficulty": "Medium",
         "lang": "java",
         "timestamp": "1793365237"
+    },
+    {
+        "id": "2185521457",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "lang": "java",
+        "timestamp": "1793367583"
     }
 ]

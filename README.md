@@ -56,3 +56,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Create Grid With Exactly One Path | Easy | [Create Grid With Exactly One Path](Easy/Create_Grid_With_Exactly_One_Path.java) |
 | Minimum XOR Path in a Grid | Medium | [Minimum XOR Path in a Grid](Medium/Minimum_XOR_Path_in_a_Grid.java) |
 | Palindromic Path Queries in a Tree | Hard | [Palindromic Path Queries in a Tree](Hard/Palindromic_Path_Queries_in_a_Tree.java) |
+| Shortest Path With At Most K Consecutive Identical Characters | Medium | [Shortest Path With At Most K Consecutive Identical Characters](Medium/Shortest_Path_With_At_Most_K_Consecutive_Identical_Characters.java) |

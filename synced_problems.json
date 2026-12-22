@@ -145,5 +145,12 @@
         "difficulty": "Hard",
         "lang": "java",
         "timestamp": "1793294906"
+    },
+    {
+        "id": "2185496552",
+        "title": "Shortest Path With At Most K Consecutive Identical Characters",
+        "difficulty": "Medium",
+        "lang": "java",
+        "timestamp": "1793365237"
     }
 ]

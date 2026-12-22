@@ -201,5 +201,12 @@
         "difficulty": "Hard",
         "lang": "java",
         "timestamp": "1793793524"
+    },
+    {
+        "id": "2189776977",
+        "title": "Find the Distance Value Between Two Arrays",
+        "difficulty": "Easy",
+        "lang": "java",
+        "timestamp": "1793851017"
     }
 ]

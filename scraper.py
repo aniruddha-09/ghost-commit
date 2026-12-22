@@ -88,6 +88,26 @@ def get_recent_submissions():
         finish("Error: LeetCode returned no submission list. Check LEETCODE_USERNAME.", failed=True)
     return submissions
 
+def get_own_submissions():
+    """The signed-in list. It still works when the public recent list is empty or hidden."""
+    try:
+        response = requests.get("https://leetcode.com/api/submissions/?offset=0&limit=20",
+                                headers=headers, cookies=cookies, timeout=30)
+        entries = response.json().get('submissions_dump') or []
+    except (requests.exceptions.RequestException, ValueError):
+        return []
+    # Newest first, so keep only the latest accepted answer to each problem.
+    accepted = {}
+    for entry in entries:
+        if entry.get('status_display') == 'Accepted':
+            accepted.setdefault(entry['title_slug'], {
+                'id': str(entry['id']),
+                'title': entry['title'],
+                'titleSlug': entry['title_slug'],
+                'timestamp': str(entry['timestamp']),
+            })
+    return list(accepted.values())
+
 def explain_empty_list():
     """LeetCode sends an empty list for several reasons, so find out which one it is."""
     status = ask_leetcode({"query": "query { userStatus { isSignedIn username } }"}).get('userStatus') or {}
@@ -97,8 +117,12 @@ def explain_empty_list():
     if (status.get('username') or '').lower() != USERNAME.strip().lower():
         return ("LEETCODE_USERNAME is not the account the cookies belong to. "
                 "Use the name from your profile link, leetcode.com/u/NAME, not your email or display name.")
-    return ("The sign-in and username are correct, but LeetCode shows no accepted submissions. "
-            "Check that this is the right account and that its recent submissions are not hidden.")
+    query = "query solved($username: String!) { matchedUser(username: $username) { submitStatsGlobal { acSubmissionNum { difficulty count } } } }"
+    user = ask_leetcode({"query": query, "variables": {"username": USERNAME}}).get('matchedUser') or {}
+    counts = (user.get('submitStatsGlobal') or {}).get('acSubmissionNum') or []
+    solved = next((c['count'] for c in counts if c['difficulty'] == 'All'), 'an unknown number of')
+    return ("The sign-in and username are correct, but there are no recent accepted submissions. "
+            f"This account has {solved} solved problem(s) in total.")
 
 def get_submission_details(submission_id):
     query = """
@@ -139,10 +163,14 @@ def update_readme(problem_title, difficulty, file_path):
         with open(README_FILE, 'w', encoding='utf-8') as f:
             f.write("# Ghost-Commits: DSA Portfolio\n\nAutomated DSA Portfolio Synchronizer fetching submissions from LeetCode.\n\n## Solved Problems\n| Problem | Difficulty | Solution |\n|---|---|---|\n")
             
+    # Standardize path separator to forward slash for GitHub markdown
+    md_file_path = file_path.replace("\\", "/")
+    row = f"| {problem_title} | {difficulty} | [{problem_title}]({md_file_path}) |\n"
+    with open(README_FILE, 'r', encoding='utf-8') as f:
+        if row in f.read():
+            return  # solved again, so it is already in the table
     with open(README_FILE, 'a', encoding='utf-8') as f:
-        # Standardize path separator to forward slash for GitHub markdown
-        md_file_path = file_path.replace("\\", "/")
-        f.write(f"| {problem_title} | {difficulty} | [{problem_title}]({md_file_path}) |\n")
+        f.write(row)
 
 def get_extension(lang_name):
     ext_map = {
@@ -177,7 +205,7 @@ def commit_changes(title, file_path):
 
 def main():
     print(f"Fetching recent submissions for {USERNAME}...")
-    submissions = get_recent_submissions()
+    submissions = get_recent_submissions() or get_own_submissions()
     if not submissions:
         finish(f"Error: no submissions found. {explain_empty_list()}", failed=True)
 

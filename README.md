@@ -50,3 +50,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Successful Pairs of Spells and Potions | Medium | [Successful Pairs of Spells and Potions](Medium/Successful_Pairs_of_Spells_and_Potions.cpp) |
 | Count Days Spent Together | Easy | [Count Days Spent Together](Easy/Count_Days_Spent_Together.java) |
 | Number of Closed Islands | Medium | [Number of Closed Islands](Medium/Number_of_Closed_Islands.java) |
+| Valid Anagram | Easy | [Valid Anagram](Easy/Valid_Anagram.java) |

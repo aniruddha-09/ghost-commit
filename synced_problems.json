@@ -96,5 +96,12 @@
         "difficulty": "Easy",
         "lang": "java",
         "timestamp": "1792834305"
+    },
+    {
+        "id": "2181252773",
+        "title": "Number of Closed Islands",
+        "difficulty": "Medium",
+        "lang": "java",
+        "timestamp": "1792919699"
     }
 ]

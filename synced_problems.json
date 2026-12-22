@@ -131,5 +131,12 @@
         "difficulty": "Easy",
         "lang": "java",
         "timestamp": "1793118721"
+    },
+    {
+        "id": "2184132902",
+        "title": "Minimum XOR Path in a Grid",
+        "difficulty": "Medium",
+        "lang": "java",
+        "timestamp": "1793208495"
     }
 ]

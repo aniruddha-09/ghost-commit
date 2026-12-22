@@ -88,6 +88,18 @@ def get_recent_submissions():
         finish("Error: LeetCode returned no submission list. Check LEETCODE_USERNAME.", failed=True)
     return submissions
 
+def explain_empty_list():
+    """LeetCode sends an empty list for several reasons, so find out which one it is."""
+    status = ask_leetcode({"query": "query { userStatus { isSignedIn username } }"}).get('userStatus') or {}
+    if not status.get('isSignedIn'):
+        return "LeetCode did not accept the sign-in. Copy fresh LEETCODE_SESSION and CSRF_TOKEN cookies."
+    # Do not print the names: the logs of a public repository are public.
+    if (status.get('username') or '').lower() != USERNAME.strip().lower():
+        return ("LEETCODE_USERNAME is not the account the cookies belong to. "
+                "Use the name from your profile link, leetcode.com/u/NAME, not your email or display name.")
+    return ("The sign-in and username are correct, but LeetCode shows no accepted submissions. "
+            "Check that this is the right account and that its recent submissions are not hidden.")
+
 def get_submission_details(submission_id):
     query = """
     query submissionDetails($submissionId: Int!) {
@@ -167,7 +179,7 @@ def main():
     print(f"Fetching recent submissions for {USERNAME}...")
     submissions = get_recent_submissions()
     if not submissions:
-        finish("No recent submissions found.")
+        finish(f"Error: no submissions found. {explain_empty_list()}", failed=True)
 
     synced_problems = load_synced_problems()
     synced_ids = set(str(p['id']) for p in synced_problems)

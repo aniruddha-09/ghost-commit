@@ -18,9 +18,9 @@ def finish(message, failed=False):
 
 # Config
 
-LEETCODE_SESSION = os.environ.get('LEETCODE_SESSION')
-CSRF_TOKEN = os.environ.get('CSRF_TOKEN')
-USERNAME = os.environ.get('LEETCODE_USERNAME')
+LEETCODE_SESSION = os.environ.get('LEETCODE_SESSION', '').strip()
+CSRF_TOKEN = os.environ.get('CSRF_TOKEN', '').strip()
+USERNAME = os.environ.get('LEETCODE_USERNAME', '').strip()
 SYNC_FILE = 'synced_problems.json'
 README_FILE = 'README.md'
 
@@ -69,7 +69,7 @@ def ask_leetcode(payload):
     except ValueError:
         finish("Error: LeetCode sent a reply that was not JSON.", failed=True)
 
-def get_recent_submissions():
+def get_recent_submissions(username):
     query = """
     query recentAcSubmissions($username: String!, $limit: Int!) {
       recentAcSubmissionList(username: $username, limit: $limit) {
@@ -80,7 +80,7 @@ def get_recent_submissions():
       }
     }
     """
-    variables = {"username": USERNAME, "limit": 20}
+    variables = {"username": username, "limit": 20}
     payload = {"query": query, "variables": variables}
     
     submissions = ask_leetcode(payload).get('recentAcSubmissionList')
@@ -94,8 +94,10 @@ def get_own_submissions():
         response = requests.get("https://leetcode.com/api/submissions/?offset=0&limit=20",
                                 headers=headers, cookies=cookies, timeout=30)
         entries = response.json().get('submissions_dump') or []
-    except (requests.exceptions.RequestException, ValueError):
+    except (requests.exceptions.RequestException, ValueError) as error:
+        print(f"Could not read the signed-in submission list ({type(error).__name__}).")
         return []
+    print(f"The signed-in list has {len(entries)} submission(s).")
     # Newest first, so keep only the latest accepted answer to each problem.
     accepted = {}
     for entry in entries:
@@ -108,21 +110,28 @@ def get_own_submissions():
             })
     return list(accepted.values())
 
-def explain_empty_list():
-    """LeetCode sends an empty list for several reasons, so find out which one it is."""
+def look_harder():
+    """The public list was empty, so check the sign-in and try the other ways to get it."""
     status = ask_leetcode({"query": "query { userStatus { isSignedIn username } }"}).get('userStatus') or {}
     if not status.get('isSignedIn'):
-        return "LeetCode did not accept the sign-in. Copy fresh LEETCODE_SESSION and CSRF_TOKEN cookies."
+        finish("Error: LeetCode did not accept the sign-in. "
+               "Copy fresh LEETCODE_SESSION and CSRF_TOKEN cookies.", failed=True)
     # Do not print the names: the logs of a public repository are public.
-    if (status.get('username') or '').lower() != USERNAME.strip().lower():
-        return ("LEETCODE_USERNAME is not the account the cookies belong to. "
-                "Use the name from your profile link, leetcode.com/u/NAME, not your email or display name.")
+    name = status.get('username') or ''
+    if name.lower() != USERNAME.lower():
+        finish("Error: LEETCODE_USERNAME is not the account the cookies belong to. Use the name from "
+               "your profile link, leetcode.com/u/NAME, not your email or display name.", failed=True)
+    submissions = (get_recent_submissions(name) if name != USERNAME else []) or get_own_submissions()
+    if submissions:
+        return submissions
     query = "query solved($username: String!) { matchedUser(username: $username) { submitStatsGlobal { acSubmissionNum { difficulty count } } } }"
-    user = ask_leetcode({"query": query, "variables": {"username": USERNAME}}).get('matchedUser') or {}
+    user = ask_leetcode({"query": query, "variables": {"username": name}}).get('matchedUser')
+    if not user:
+        finish("Error: the sign-in works, but LeetCode shows no public profile for this account.", failed=True)
     counts = (user.get('submitStatsGlobal') or {}).get('acSubmissionNum') or []
     solved = next((c['count'] for c in counts if c['difficulty'] == 'All'), 'an unknown number of')
-    return ("The sign-in and username are correct, but there are no recent accepted submissions. "
-            f"This account has {solved} solved problem(s) in total.")
+    finish("Error: the sign-in and username are correct, but there are no recent accepted submissions. "
+           f"This account has {solved} solved problem(s) in total.", failed=True)
 
 def get_submission_details(submission_id):
     query = """
@@ -205,9 +214,7 @@ def commit_changes(title, file_path):
 
 def main():
     print(f"Fetching recent submissions for {USERNAME}...")
-    submissions = get_recent_submissions() or get_own_submissions()
-    if not submissions:
-        finish(f"Error: no submissions found. {explain_empty_list()}", failed=True)
+    submissions = get_recent_submissions(USERNAME) or look_harder()
 
     synced_problems = load_synced_problems()
     synced_ids = set(str(p['id']) for p in synced_problems)

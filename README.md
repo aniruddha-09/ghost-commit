@@ -59,3 +59,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Shortest Path With At Most K Consecutive Identical Characters | Medium | [Shortest Path With At Most K Consecutive Identical Characters](Medium/Shortest_Path_With_At_Most_K_Consecutive_Identical_Characters.java) |
 | Valid Parentheses | Easy | [Valid Parentheses](Easy/Valid_Parentheses.java) |
 | Remove All Adjacent Duplicates In String | Easy | [Remove All Adjacent Duplicates In String](Easy/Remove_All_Adjacent_Duplicates_In_String.java) |
+| Twisted Mirror Path Count | Medium | [Twisted Mirror Path Count](Medium/Twisted_Mirror_Path_Count.java) |

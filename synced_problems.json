@@ -194,5 +194,12 @@
         "difficulty": "Easy",
         "lang": "python3",
         "timestamp": "1793730092"
+    },
+    {
+        "id": "2189321087",
+        "title": "Minimum Operations to Make Elements Within K Subarrays Equal",
+        "difficulty": "Hard",
+        "lang": "java",
+        "timestamp": "1793793524"
     }
 ]

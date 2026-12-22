@@ -63,3 +63,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Minimum Moves to Equal Array Elements | Medium | [Minimum Moves to Equal Array Elements](Medium/Minimum_Moves_to_Equal_Array_Elements.java) |
 | Minimum Moves to Equal Array Elements II | Medium | [Minimum Moves to Equal Array Elements II](Medium/Minimum_Moves_to_Equal_Array_Elements_II.java) |
 | Minimum Moves to Equal Array Elements III | Easy | [Minimum Moves to Equal Array Elements III](Easy/Minimum_Moves_to_Equal_Array_Elements_III.py) |
+| Minimum Operations to Make Elements Within K Subarrays Equal | Hard | [Minimum Operations to Make Elements Within K Subarrays Equal](Hard/Minimum_Operations_to_Make_Elements_Within_K_Subarrays_Equal.java) |

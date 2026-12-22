@@ -48,3 +48,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Swim in Rising Water | Hard | [Swim in Rising Water](Hard/Swim_in_Rising_Water.cpp) |
 | Avoid Flood in The City | Medium | [Avoid Flood in The City](Medium/Avoid_Flood_in_The_City.cpp) |
 | Successful Pairs of Spells and Potions | Medium | [Successful Pairs of Spells and Potions](Medium/Successful_Pairs_of_Spells_and_Potions.cpp) |
+| Count Days Spent Together | Easy | [Count Days Spent Together](Easy/Count_Days_Spent_Together.java) |

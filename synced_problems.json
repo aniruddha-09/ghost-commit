@@ -89,5 +89,12 @@
         "difficulty": "Medium",
         "lang": "cpp",
         "timestamp": "1759945597"
+    },
+    {
+        "id": "2180309578",
+        "title": "Count Days Spent Together",
+        "difficulty": "Easy",
+        "lang": "java",
+        "timestamp": "1792834305"
     }
 ]

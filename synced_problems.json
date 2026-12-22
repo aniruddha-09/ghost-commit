@@ -173,5 +173,12 @@
         "difficulty": "Medium",
         "lang": "java",
         "timestamp": "1793450742"
+    },
+    {
+        "id": "2186817584",
+        "title": "Minimum Moves to Equal Array Elements",
+        "difficulty": "Medium",
+        "lang": "java",
+        "timestamp": "1793519341"
     }
 ]

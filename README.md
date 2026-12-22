@@ -53,3 +53,4 @@ LeetCode cookies expire. When that happens the run fails and says so, and you ne
 | Valid Anagram | Easy | [Valid Anagram](Easy/Valid_Anagram.java) |
 | Valid Palindrome | Easy | [Valid Palindrome](Easy/Valid_Palindrome.java) |
 | Count Islands With Total Value Divisible by K | Medium | [Count Islands With Total Value Divisible by K](Medium/Count_Islands_With_Total_Value_Divisible_by_K.java) |
+| Create Grid With Exactly One Path | Easy | [Create Grid With Exactly One Path](Easy/Create_Grid_With_Exactly_One_Path.java) |

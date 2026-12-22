@@ -124,5 +124,12 @@
         "difficulty": "Medium",
         "lang": "java",
         "timestamp": "1793036697"
+    },
+    {
+        "id": "2183255223",
+        "title": "Create Grid With Exactly One Path",
+        "difficulty": "Easy",
+        "lang": "java",
+        "timestamp": "1793118721"
     }
 ]

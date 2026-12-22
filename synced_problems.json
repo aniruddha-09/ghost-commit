@@ -187,5 +187,12 @@
         "difficulty": "Medium",
         "lang": "java",
         "timestamp": "1793630802"
+    },
+    {
+        "id": "2188854561",
+        "title": "Minimum Moves to Equal Array Elements III",
+        "difficulty": "Easy",
+        "lang": "python3",
+        "timestamp": "1793730092"
     }
 ]
